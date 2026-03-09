@@ -27,6 +27,8 @@ const Dashboard = ({ data, onReset }: DashboardProps) => {
   const [isDark, setIsDark] = useState(
     document.documentElement.classList.contains("dark")
   );
+  const [exporting, setExporting] = useState(false);
+  const reportRef = useRef<HTMLDivElement>(null);
 
   const toggleTheme = () => {
     const next = !isDark;
@@ -34,11 +36,40 @@ const Dashboard = ({ data, onReset }: DashboardProps) => {
     setIsDark(next);
   };
 
+  const handleExportPdf = useCallback(async () => {
+    if (!reportRef.current || exporting) return;
+    setExporting(true);
+    try {
+      const html2canvas = (await import("html2canvas")).default;
+      const { jsPDF } = await import("jspdf");
+      const canvas = await html2canvas(reportRef.current, {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: getComputedStyle(document.documentElement).getPropertyValue("--background")
+          ? undefined
+          : "#0a0a0a",
+      });
+      const imgData = canvas.toDataURL("image/png");
+      const pdf = new jsPDF({
+        orientation: "portrait",
+        unit: "px",
+        format: [canvas.width, canvas.height],
+      });
+      pdf.addImage(imgData, "PNG", 0, 0, canvas.width, canvas.height);
+      pdf.save(`aegis-report-${data.target}-${Date.now()}.pdf`);
+    } catch (err) {
+      console.error("PDF export failed:", err);
+    } finally {
+      setExporting(false);
+    }
+  }, [data.target, exporting]);
+
   const statItems = [
   { label: "Subdomains", value: data.stats.subdomains, icon: Globe },
   { label: "Open Ports", value: data.stats.openPorts, icon: Server },
   { label: "Services", value: data.stats.services, icon: Network },
   { label: "Endpoints", value: data.stats.endpoints, icon: AlertTriangle }];
+
 
 
   return (
