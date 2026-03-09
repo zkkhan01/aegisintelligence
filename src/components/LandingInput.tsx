@@ -51,7 +51,7 @@ const LandingInput = ({ onSubmit }: LandingInputProps) => {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5, duration: 0.5 }}
-        className="font-display text-sm tracking-wider-brutal uppercase text-muted-foreground mb-16 font-bold md:text-3xl">
+        className="font-display text-sm tracking-wider-brutal uppercase text-muted-foreground mb-16 font-bold md:text-4xl">
         
         Aegis Intelligence
       </motion.h1>
@@ -80,7 +80,7 @@ const LandingInput = ({ onSubmit }: LandingInputProps) => {
             <button
               type="submit"
               disabled={!target.trim()}
-              className="px-6 py-3.5 bg-primary text-primary-foreground font-mono text-xs tracking-brutal uppercase hover:bg-primary/90 transition-colors disabled:opacity-30 disabled:cursor-not-allowed whitespace-nowrap">
+              className="px-6 py-3.5 bg-primary text-primary-foreground text-xs tracking-brutal uppercase hover:bg-primary/90 transition-colors disabled:opacity-30 disabled:cursor-not-allowed whitespace-nowrap font-sans font-extrabold">
               
               Initiate Assessment
             </button>
