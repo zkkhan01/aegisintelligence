@@ -40,7 +40,7 @@ const Dashboard = ({ data, onReset }: DashboardProps) => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
-      className="min-h-screen grid-brutalist"
+      className="min-h-screen bg-background"
     >
       {/* Top Bar */}
       <header className="border-b border-border bg-card/80 backdrop-blur-sm sticky top-0 z-50">
