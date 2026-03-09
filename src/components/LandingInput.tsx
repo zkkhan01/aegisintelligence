@@ -29,7 +29,7 @@ const LandingInput = ({ onSubmit }: LandingInputProps) => {
         transition={{ delay: 0.2, duration: 0.5 }}
         className="mb-8 flex items-center gap-3"
       >
-        <Shield className="w-8 h-8 text-primary" strokeWidth={1.5} />
+        <img src={aegisLogo} alt="Aegis Intelligence" className="w-10 h-10 object-contain" />
         <h1 className="text-sm font-mono tracking-wider-brutal uppercase text-muted-foreground">
           Aegis Intelligence
         </h1>
