@@ -59,8 +59,7 @@ const Dashboard = ({ data, onReset }: DashboardProps) => {
               className="p-2 border border-border hover:bg-secondary/50 transition-colors"
               title="Toggle theme"
             >
-              <Sun className="w-3.5 h-3.5 text-muted-foreground dark:hidden" />
-              <Moon className="w-3.5 h-3.5 text-muted-foreground hidden dark:block" />
+              {isDark ? <Sun className="w-3.5 h-3.5 text-muted-foreground" /> : <Moon className="w-3.5 h-3.5 text-muted-foreground" />}
             </button>
             <button
               onClick={onReset}
