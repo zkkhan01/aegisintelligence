@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useCallback } from "react";
 import { motion } from "framer-motion";
 import {
   AlertTriangle,
@@ -8,7 +8,8 @@ import {
   Clock,
   Moon,
   Sun,
-  RotateCcw } from
+  RotateCcw,
+  Download } from
 "lucide-react";
 import aegisLogo from "@/assets/aegis-logo.jpeg";
 import type { AssessmentResult } from "@/services/mockIntelligenceService";
@@ -26,6 +27,8 @@ const Dashboard = ({ data, onReset }: DashboardProps) => {
   const [isDark, setIsDark] = useState(
     document.documentElement.classList.contains("dark")
   );
+  const [exporting, setExporting] = useState(false);
+  const reportRef = useRef<HTMLDivElement>(null);
 
   const toggleTheme = () => {
     const next = !isDark;
@@ -33,11 +36,40 @@ const Dashboard = ({ data, onReset }: DashboardProps) => {
     setIsDark(next);
   };
 
+  const handleExportPdf = useCallback(async () => {
+    if (!reportRef.current || exporting) return;
+    setExporting(true);
+    try {
+      const html2canvas = (await import("html2canvas")).default;
+      const { jsPDF } = await import("jspdf");
+      const canvas = await html2canvas(reportRef.current, {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: getComputedStyle(document.documentElement).getPropertyValue("--background")
+          ? undefined
+          : "#0a0a0a",
+      });
+      const imgData = canvas.toDataURL("image/png");
+      const pdf = new jsPDF({
+        orientation: "portrait",
+        unit: "px",
+        format: [canvas.width, canvas.height],
+      });
+      pdf.addImage(imgData, "PNG", 0, 0, canvas.width, canvas.height);
+      pdf.save(`aegis-report-${data.target}-${Date.now()}.pdf`);
+    } catch (err) {
+      console.error("PDF export failed:", err);
+    } finally {
+      setExporting(false);
+    }
+  }, [data.target, exporting]);
+
   const statItems = [
   { label: "Subdomains", value: data.stats.subdomains, icon: Globe },
   { label: "Open Ports", value: data.stats.openPorts, icon: Server },
   { label: "Services", value: data.stats.services, icon: Network },
   { label: "Endpoints", value: data.stats.endpoints, icon: AlertTriangle }];
+
 
 
   return (
@@ -65,6 +97,15 @@ const Dashboard = ({ data, onReset }: DashboardProps) => {
               {isDark ? <Sun className="w-3.5 h-3.5 text-muted-foreground" /> : <Moon className="w-3.5 h-3.5 text-muted-foreground" />}
             </button>
             <button
+              onClick={handleExportPdf}
+              disabled={exporting}
+              className="items-center gap-1.5 px-3 py-2 border border-border text-[10px] tracking-brutal uppercase text-muted-foreground hover:bg-secondary/50 transition-colors flex flex-row font-sans font-extrabold disabled:opacity-50"
+              title="Export PDF">
+              
+              <Download className="w-3 h-3" />
+              {exporting ? "Exporting..." : "Export PDF"}
+            </button>
+            <button
               onClick={onReset}
               className="items-center gap-1.5 px-3 py-2 border border-border text-[10px] tracking-brutal uppercase text-muted-foreground hover:bg-secondary/50 transition-colors flex flex-row font-sans font-extrabold">
               
@@ -75,7 +116,7 @@ const Dashboard = ({ data, onReset }: DashboardProps) => {
         </div>
       </header>
 
-      <div className="container py-6 space-y-6">
+      <div ref={reportRef} className="container py-6 space-y-6">
         {/* Meta Bar */}
         <motion.div
           className="animate-slam-in flex flex-col md:flex-row md:items-center justify-between gap-4 border border-border bg-card p-4">
