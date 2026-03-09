@@ -17,48 +17,40 @@ const LandingInput = ({ onSubmit }: LandingInputProps) => {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 40 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
       exit={{ opacity: 0, y: -40 }}
-      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className="flex flex-col items-center justify-center min-h-screen px-4 grid-brutalist"
+      transition={{ duration: 0.8 }}
+      className="flex flex-col items-center justify-center min-h-screen px-4 bg-background"
     >
-      <motion.div
-        initial={{ opacity: 0, scale: 0.8 }}
+      {/* Logo centered */}
+      <motion.img
+        src={aegisLogo}
+        alt="Aegis Intelligence"
+        initial={{ opacity: 0, scale: 0.7 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 0.2, duration: 0.5 }}
-        className="mb-8 flex items-center gap-3"
-      >
-        <img src={aegisLogo} alt="Aegis Intelligence" className="w-20 h-20 object-contain" />
-        <h1 className="text-sm font-mono tracking-wider-brutal uppercase text-muted-foreground">
-          Aegis Intelligence
-        </h1>
-      </motion.div>
+        transition={{ delay: 0.2, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        className="w-32 h-32 md:w-40 md:h-40 object-contain mb-6"
+      />
 
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.4, duration: 0.5 }}
-        className="text-5xl md:text-7xl font-sans font-black tracking-tight text-foreground mb-2 text-center leading-none"
-      >
-        CYBER ASSESSMENT
-      </motion.p>
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
+      {/* Title underneath */}
+      <motion.h1
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5, duration: 0.5 }}
-        className="text-5xl md:text-7xl font-sans font-black tracking-tight text-primary mb-12 text-center leading-none"
+        className="font-mono text-xs md:text-sm tracking-wider-brutal uppercase text-muted-foreground mb-16"
       >
-        PLATFORM
-      </motion.p>
+        Aegis Intelligence
+      </motion.h1>
 
+      {/* Input */}
       <form onSubmit={handleSubmit} className="w-full max-w-xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.7, duration: 0.4 }}
+          transition={{ delay: 0.8, duration: 0.4 }}
         >
-          <label className="block font-mono text-xs tracking-brutal uppercase text-muted-foreground mb-3">
+          <label className="block font-mono text-[10px] tracking-brutal uppercase text-muted-foreground mb-3">
             Target Vector
           </label>
           <div className="flex gap-0 border border-border focus-within:border-primary transition-colors">
@@ -85,8 +77,8 @@ const LandingInput = ({ onSubmit }: LandingInputProps) => {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1, duration: 0.4 }}
-          className="mt-6 flex items-center justify-center gap-6 font-mono text-xs text-muted-foreground"
+          transition={{ delay: 1.1, duration: 0.4 }}
+          className="mt-6 flex items-center justify-center gap-6 font-mono text-[10px] text-muted-foreground"
         >
           <span>47 SCAN MODULES</span>
           <span className="w-px h-3 bg-border" />
