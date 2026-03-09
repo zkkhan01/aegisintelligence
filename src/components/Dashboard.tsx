@@ -8,8 +8,8 @@ import {
   Clock,
   Moon,
   Sun,
-  RotateCcw,
-} from "lucide-react";
+  RotateCcw } from
+"lucide-react";
 import aegisLogo from "@/assets/aegis-logo.jpeg";
 import type { AssessmentResult } from "@/services/mockIntelligenceService";
 import RiskDistribution from "./RiskDistribution";
@@ -34,25 +34,25 @@ const Dashboard = ({ data, onReset }: DashboardProps) => {
   };
 
   const statItems = [
-    { label: "Subdomains", value: data.stats.subdomains, icon: Globe },
-    { label: "Open Ports", value: data.stats.openPorts, icon: Server },
-    { label: "Services", value: data.stats.services, icon: Network },
-    { label: "Endpoints", value: data.stats.endpoints, icon: AlertTriangle },
-  ];
+  { label: "Subdomains", value: data.stats.subdomains, icon: Globe },
+  { label: "Open Ports", value: data.stats.openPorts, icon: Server },
+  { label: "Services", value: data.stats.services, icon: Network },
+  { label: "Endpoints", value: data.stats.endpoints, icon: AlertTriangle }];
+
 
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
-      className="min-h-screen bg-background"
-    >
+      className="min-h-screen bg-background">
+      
       {/* Top Bar */}
       <header className="border-b border-border bg-card/80 backdrop-blur-sm sticky top-0 z-50">
         <div className="container flex items-center justify-between py-3">
           <div className="flex items-center gap-3">
             <img src={aegisLogo} alt="Aegis Intelligence" className="w-8 h-8 object-contain" />
-            <span className="font-mono text-xs tracking-wider-brutal uppercase text-muted-foreground">
+            <span className="tracking-wider-brutal uppercase text-muted-foreground font-sans font-extrabold text-sm">
               Aegis Intelligence
             </span>
           </div>
@@ -60,14 +60,14 @@ const Dashboard = ({ data, onReset }: DashboardProps) => {
             <button
               onClick={toggleTheme}
               className="p-2 border border-border hover:bg-secondary/50 transition-colors"
-              title="Toggle theme"
-            >
+              title="Toggle theme">
+              
               {isDark ? <Sun className="w-3.5 h-3.5 text-muted-foreground" /> : <Moon className="w-3.5 h-3.5 text-muted-foreground" />}
             </button>
             <button
               onClick={onReset}
-              className="flex items-center gap-1.5 px-3 py-2 border border-border font-mono text-[10px] tracking-brutal uppercase text-muted-foreground hover:bg-secondary/50 transition-colors"
-            >
+              className="flex items-center gap-1.5 px-3 py-2 border border-border font-mono text-[10px] tracking-brutal uppercase text-muted-foreground hover:bg-secondary/50 transition-colors">
+              
               <RotateCcw className="w-3 h-3" />
               New Scan
             </button>
@@ -78,8 +78,8 @@ const Dashboard = ({ data, onReset }: DashboardProps) => {
       <div className="container py-6 space-y-6">
         {/* Meta Bar */}
         <motion.div
-          className="animate-slam-in flex flex-col md:flex-row md:items-center justify-between gap-4 border border-border bg-card p-4"
-        >
+          className="animate-slam-in flex flex-col md:flex-row md:items-center justify-between gap-4 border border-border bg-card p-4">
+          
           <div>
             <p className="font-mono text-[10px] tracking-brutal uppercase text-muted-foreground mb-1">
               Assessment Report
@@ -102,14 +102,14 @@ const Dashboard = ({ data, onReset }: DashboardProps) => {
 
         {/* Stats Row */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-border">
-          {statItems.map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 + i * 0.05 }}
-              className="bg-card p-4 flex items-center gap-3"
-            >
+          {statItems.map((stat, i) =>
+          <motion.div
+            key={stat.label}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 + i * 0.05 }}
+            className="bg-card p-4 flex items-center gap-3">
+            
               <stat.icon className="w-4 h-4 text-primary" strokeWidth={1.5} />
               <div>
                 <p className="font-mono text-xl font-bold text-foreground tabular-nums">
@@ -120,7 +120,7 @@ const Dashboard = ({ data, onReset }: DashboardProps) => {
                 </p>
               </div>
             </motion.div>
-          ))}
+          )}
         </div>
 
         {/* Bento Grid */}
@@ -138,14 +138,14 @@ const Dashboard = ({ data, onReset }: DashboardProps) => {
             Vulnerability Intelligence
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {data.vulnerabilities.map((v, i) => (
-              <ThreatCard key={v.id} vulnerability={v} index={i} />
-            ))}
+            {data.vulnerabilities.map((v, i) =>
+            <ThreatCard key={v.id} vulnerability={v} index={i} />
+            )}
           </div>
         </div>
       </div>
-    </motion.div>
-  );
+    </motion.div>);
+
 };
 
 export default Dashboard;
