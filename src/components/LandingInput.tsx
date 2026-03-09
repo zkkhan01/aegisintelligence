@@ -51,7 +51,7 @@ const LandingInput = ({ onSubmit }: LandingInputProps) => {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5, duration: 0.5 }}
-        className="font-mono text-xs md:text-sm tracking-wider-brutal uppercase text-muted-foreground mb-16"
+        className="font-display text-sm md:text-base tracking-wider-brutal uppercase text-muted-foreground mb-16"
       >
         Aegis Intelligence
       </motion.h1>
