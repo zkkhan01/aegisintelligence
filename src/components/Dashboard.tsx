@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import {
   AlertTriangle,
@@ -22,10 +23,11 @@ interface DashboardProps {
 }
 
 const Dashboard = ({ data, onReset }: DashboardProps) => {
-  const isDark = document.documentElement.classList.contains("dark");
+  const [isDark, setIsDark] = useState(document.documentElement.classList.contains("dark"));
 
   const toggleTheme = () => {
     document.documentElement.classList.toggle("dark");
+    setIsDark(!isDark);
   };
 
   const statItems = [
@@ -57,8 +59,7 @@ const Dashboard = ({ data, onReset }: DashboardProps) => {
               className="p-2 border border-border hover:bg-secondary/50 transition-colors"
               title="Toggle theme"
             >
-              <Sun className="w-3.5 h-3.5 text-muted-foreground dark:hidden" />
-              <Moon className="w-3.5 h-3.5 text-muted-foreground hidden dark:block" />
+              {isDark ? <Sun className="w-3.5 h-3.5 text-muted-foreground" /> : <Moon className="w-3.5 h-3.5 text-muted-foreground" />}
             </button>
             <button
               onClick={onReset}

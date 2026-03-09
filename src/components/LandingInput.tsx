@@ -23,15 +23,28 @@ const LandingInput = ({ onSubmit }: LandingInputProps) => {
       transition={{ duration: 0.8 }}
       className="flex flex-col items-center justify-center min-h-screen px-4 bg-background"
     >
-      {/* Logo centered */}
-      <motion.img
-        src={aegisLogo}
-        alt="Aegis Intelligence"
+      {/* Logo with shimmer */}
+      <motion.div
         initial={{ opacity: 0, scale: 0.7 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.2, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="w-32 h-32 md:w-40 md:h-40 object-contain mb-6"
-      />
+        className="relative mb-6 overflow-hidden rounded-sm"
+      >
+        <img
+          src={aegisLogo}
+          alt="Aegis Intelligence"
+          className="w-32 h-32 md:w-40 md:h-40 object-contain relative z-10"
+        />
+        <motion.div
+          initial={{ x: "-100%" }}
+          animate={{ x: "200%" }}
+          transition={{ delay: 1, duration: 1.5, ease: "easeInOut" }}
+          className="absolute inset-0 z-20 pointer-events-none"
+          style={{
+            background: "linear-gradient(105deg, transparent 40%, hsla(0,0%,100%,0.15) 45%, hsla(0,0%,100%,0.3) 50%, hsla(0,0%,100%,0.15) 55%, transparent 60%)",
+          }}
+        />
+      </motion.div>
 
       {/* Title underneath */}
       <motion.h1
