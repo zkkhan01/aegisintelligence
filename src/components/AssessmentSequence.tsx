@@ -60,18 +60,34 @@ const AssessmentSequence = ({ target, onComplete }: AssessmentSequenceProps) => 
           ref={scrollRef}
           className="bg-terminal-bg p-4 h-80 overflow-y-auto font-mono text-sm"
         >
-          {lines.map((line, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, x: -10 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.15 }}
-              className="terminal-glow leading-relaxed"
-              style={{ color: "hsl(var(--terminal-text))" }}
-            >
-              {line}
-            </motion.div>
-          ))}
+        {lines.map((line, idx) => {
+            const getColor = (l: string) => {
+              if (l.startsWith("[SYS]")) return "#a78bfa";
+              if (l.startsWith("[NET]")) return "#38bdf8";
+              if (l.startsWith("[RECON]")) return "#34d399";
+              if (l.startsWith("[SCAN]")) return "#facc15";
+              if (l.startsWith("[ENUM]")) return "#fb923c";
+              if (l.startsWith("[VULN]")) return "#f87171";
+              if (l.startsWith("[EXPL]")) return "#ff6b6b";
+              if (l.startsWith("[INTEL]")) return "#c084fc";
+              return "hsl(var(--terminal-text))";
+            };
+            const tag = line.match(/^\[([A-Z]+)\]/)?.[0] || "";
+            const rest = tag ? line.slice(tag.length) : line;
+            return (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.15 }}
+                className="terminal-glow leading-relaxed"
+                style={{ color: "hsl(var(--terminal-text))" }}
+              >
+                <span style={{ color: getColor(line), fontWeight: 600 }}>{tag}</span>
+                {rest}
+              </motion.div>
+            );
+          })}
           <span
             className="inline-block w-2 h-4 animate-blink ml-1"
             style={{ backgroundColor: "hsl(var(--terminal-cursor))" }}
