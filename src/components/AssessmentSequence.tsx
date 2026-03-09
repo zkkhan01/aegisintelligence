@@ -16,8 +16,10 @@ const AssessmentSequence = ({ target, onComplete }: AssessmentSequenceProps) => 
     let i = 0;
     const interval = setInterval(() => {
       if (i < terminalMessages.length) {
-        setLines((prev) => [...prev, terminalMessages[i]]);
-        setProgress(((i + 1) / terminalMessages.length) * 100);
+        const msg = terminalMessages[i];
+        const currentIndex = i;
+        setLines((prev) => [...prev, msg]);
+        setProgress(((currentIndex + 1) / terminalMessages.length) * 100);
         i++;
       } else {
         clearInterval(interval);
