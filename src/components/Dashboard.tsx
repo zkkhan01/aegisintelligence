@@ -124,9 +124,13 @@ const Dashboard = ({ data, onReset }: DashboardProps) => {
         </div>
 
         {/* Bento Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <RiskDistribution data={data.riskDistribution} />
-          <VulnerabilityTable vulnerabilities={data.vulnerabilities} />
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+          <div className="lg:col-span-2">
+            <RiskDistribution data={data.riskDistribution} />
+          </div>
+          <div className="lg:col-span-3">
+            <VulnerabilityTable vulnerabilities={data.vulnerabilities} />
+          </div>
         </div>
 
         {/* Network Topology */}
