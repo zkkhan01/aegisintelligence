@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { terminalMessages } from "@/services/mockIntelligenceService";
 
@@ -7,34 +7,10 @@ interface AssessmentSequenceProps {
   onComplete: () => void;
 }
 
-const useTerminalClick = () => {
-  const ctxRef = useRef<AudioContext | null>(null);
-
-  const play = useCallback(() => {
-    if (!ctxRef.current) {
-      ctxRef.current = new AudioContext();
-    }
-    const ctx = ctxRef.current;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.type = "square";
-    osc.frequency.setValueAtTime(800 + Math.random() * 400, ctx.currentTime);
-    gain.gain.setValueAtTime(0.03, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.06);
-    osc.start(ctx.currentTime);
-    osc.stop(ctx.currentTime + 0.06);
-  }, []);
-
-  return play;
-};
-
 const AssessmentSequence = ({ target, onComplete }: AssessmentSequenceProps) => {
   const [lines, setLines] = useState<string[]>([]);
   const [progress, setProgress] = useState(0);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const playClick = useTerminalClick();
 
   useEffect(() => {
     let i = 0;
