@@ -47,7 +47,7 @@ const Dashboard = ({ data, onReset }: DashboardProps) => {
       <header className="border-b border-border bg-card/80 backdrop-blur-sm sticky top-0 z-50">
         <div className="container flex items-center justify-between py-3">
           <div className="flex items-center gap-3">
-            <Shield className="w-5 h-5 text-primary" strokeWidth={1.5} />
+            <img src={aegisLogo} alt="Aegis Intelligence" className="w-6 h-6 object-contain" />
             <span className="font-mono text-xs tracking-wider-brutal uppercase text-muted-foreground">
               Aegis Intelligence
             </span>
