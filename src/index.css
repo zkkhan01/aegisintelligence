@@ -106,6 +106,9 @@
   .font-sans {
     font-family: var(--font-sans);
   }
+  .font-display {
+    font-family: 'Product Sans', 'Google Sans', 'Inter', system-ui, sans-serif;
+  }
   .tracking-brutal {
     letter-spacing: 0.2em;
   }
