@@ -10,6 +10,7 @@ import {
   Sun,
   RotateCcw,
 } from "lucide-react";
+import aegisLogo from "@/assets/aegis-logo.jpeg";
 import type { AssessmentResult } from "@/services/mockIntelligenceService";
 import RiskDistribution from "./RiskDistribution";
 import VulnerabilityTable from "./VulnerabilityTable";
