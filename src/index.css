@@ -137,3 +137,67 @@
     @apply bg-primary/15 text-primary border border-primary/30 font-mono text-xs px-2 py-0.5 uppercase;
   }
 }
+
+/* Print-friendly styles */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 11pt;
+  }
+
+  /* Hide interactive elements */
+  header,
+  button,
+  .no-print {
+    display: none !important;
+  }
+
+  /* Reset card backgrounds */
+  [class*="bg-card"],
+  [class*="bg-background"],
+  [class*="bg-secondary"] {
+    background: white !important;
+    box-shadow: none !important;
+  }
+
+  /* Ensure borders are visible */
+  [class*="border-border"] {
+    border-color: #ddd !important;
+  }
+
+  /* Force dark text */
+  [class*="text-foreground"],
+  [class*="text-muted-foreground"] {
+    color: #333 !important;
+  }
+
+  /* Badges stay colored */
+  .badge-critical,
+  .badge-high,
+  .badge-medium,
+  .badge-low,
+  .badge-info {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* Avoid page breaks inside cards */
+  .border {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Expand all vulnerability details for print */
+  [data-print-expand] {
+    height: auto !important;
+    opacity: 1 !important;
+    overflow: visible !important;
+  }
+
+  /* Remove animations */
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
