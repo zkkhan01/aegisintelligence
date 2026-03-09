@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useCallback } from "react";
 import { motion } from "framer-motion";
 import {
   AlertTriangle,
@@ -8,7 +8,8 @@ import {
   Clock,
   Moon,
   Sun,
-  RotateCcw } from
+  RotateCcw,
+  Download } from
 "lucide-react";
 import aegisLogo from "@/assets/aegis-logo.jpeg";
 import type { AssessmentResult } from "@/services/mockIntelligenceService";
