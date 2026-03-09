@@ -63,7 +63,7 @@ const LandingInput = ({ onSubmit }: LandingInputProps) => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8, duration: 0.4 }}>
           
-          <label className="block font-mono text-[10px] tracking-brutal uppercase text-muted-foreground mb-3">
+          <label className="block text-[10px] tracking-brutal uppercase text-muted-foreground mb-3 font-mono">
             Target Vector
           </label>
           <div className="flex gap-0 border border-border focus-within:border-primary transition-colors">
@@ -93,11 +93,11 @@ const LandingInput = ({ onSubmit }: LandingInputProps) => {
           transition={{ delay: 1.1, duration: 0.4 }}
           className="mt-6 flex items-center justify-center gap-6 font-mono text-[10px] text-muted-foreground">
           
-          <span>47 SCAN MODULES</span>
+          <span className="font-mono">47 SCAN MODULES</span>
           <span className="w-px h-3 bg-border" />
-          <span>CVE DATABASE v2024.3</span>
+          <span className="font-mono">AEGIS SYSTEMS - ZK v2026.3</span>
           <span className="w-px h-3 bg-border" />
-          <span>ZERO-DAY INTEL</span>
+          <span className="font-mono">ZERO-DAY INTEL</span>
         </motion.div>
       </form>
     </motion.div>);
