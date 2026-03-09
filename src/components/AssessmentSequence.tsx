@@ -27,7 +27,7 @@ const AssessmentSequence = ({ target, onComplete }: AssessmentSequenceProps) => 
       }
     }, 280);
     return () => clearInterval(interval);
-  }, [onComplete, playClick]);
+  }, [onComplete]);
 
   useEffect(() => {
     if (scrollRef.current) {
