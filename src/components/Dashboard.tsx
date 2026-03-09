@@ -97,6 +97,15 @@ const Dashboard = ({ data, onReset }: DashboardProps) => {
               {isDark ? <Sun className="w-3.5 h-3.5 text-muted-foreground" /> : <Moon className="w-3.5 h-3.5 text-muted-foreground" />}
             </button>
             <button
+              onClick={handleExportPdf}
+              disabled={exporting}
+              className="items-center gap-1.5 px-3 py-2 border border-border text-[10px] tracking-brutal uppercase text-muted-foreground hover:bg-secondary/50 transition-colors flex flex-row font-sans font-extrabold disabled:opacity-50"
+              title="Export PDF">
+              
+              <Download className="w-3 h-3" />
+              {exporting ? "Exporting..." : "Export PDF"}
+            </button>
+            <button
               onClick={onReset}
               className="items-center gap-1.5 px-3 py-2 border border-border text-[10px] tracking-brutal uppercase text-muted-foreground hover:bg-secondary/50 transition-colors flex flex-row font-sans font-extrabold">
               
@@ -107,7 +116,7 @@ const Dashboard = ({ data, onReset }: DashboardProps) => {
         </div>
       </header>
 
-      <div className="container py-6 space-y-6">
+      <div ref={reportRef} className="container py-6 space-y-6">
         {/* Meta Bar */}
         <motion.div
           className="animate-slam-in flex flex-col md:flex-row md:items-center justify-between gap-4 border border-border bg-card p-4">
