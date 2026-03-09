@@ -66,7 +66,7 @@ const Dashboard = ({ data, onReset }: DashboardProps) => {
             </button>
             <button
               onClick={onReset}
-              className="flex items-center gap-1.5 px-3 py-2 border border-border font-mono text-[10px] tracking-brutal uppercase text-muted-foreground hover:bg-secondary/50 transition-colors">
+              className="items-center gap-1.5 px-3 py-2 border border-border text-[10px] tracking-brutal uppercase text-muted-foreground hover:bg-secondary/50 transition-colors flex flex-row font-sans font-extrabold">
               
               <RotateCcw className="w-3 h-3" />
               New Scan
@@ -81,7 +81,7 @@ const Dashboard = ({ data, onReset }: DashboardProps) => {
           className="animate-slam-in flex flex-col md:flex-row md:items-center justify-between gap-4 border border-border bg-card p-4">
           
           <div>
-            <p className="font-mono text-[10px] tracking-brutal uppercase text-muted-foreground mb-1">
+            <p className="text-[10px] tracking-brutal uppercase text-muted-foreground mb-1 font-bold font-sans">
               Assessment Report
             </p>
             <p className="font-mono text-lg text-foreground font-semibold">{data.target}</p>
@@ -115,7 +115,7 @@ const Dashboard = ({ data, onReset }: DashboardProps) => {
                 <p className="font-mono text-xl font-bold text-foreground tabular-nums">
                   {stat.value}
                 </p>
-                <p className="font-mono text-[10px] tracking-brutal uppercase text-muted-foreground">
+                <p className="text-[10px] tracking-brutal uppercase text-muted-foreground font-sans font-bold">
                   {stat.label}
                 </p>
               </div>
@@ -134,7 +134,7 @@ const Dashboard = ({ data, onReset }: DashboardProps) => {
 
         {/* Threat Cards */}
         <div>
-          <h3 className="font-mono text-xs tracking-brutal uppercase text-muted-foreground mb-4">
+          <h3 className="text-xs tracking-brutal uppercase text-muted-foreground mb-4 font-extrabold font-sans">
             Vulnerability Intelligence
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
