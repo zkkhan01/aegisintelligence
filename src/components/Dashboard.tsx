@@ -1,0 +1,147 @@
+import { motion } from "framer-motion";
+import {
+  Shield,
+  AlertTriangle,
+  Globe,
+  Server,
+  Network,
+  Clock,
+  Moon,
+  Sun,
+  RotateCcw,
+} from "lucide-react";
+import type { AssessmentResult } from "@/services/mockIntelligenceService";
+import RiskDistribution from "./RiskDistribution";
+import VulnerabilityTable from "./VulnerabilityTable";
+import ThreatCard from "./ThreatCard";
+import NetworkTopology from "./NetworkTopology";
+
+interface DashboardProps {
+  data: AssessmentResult;
+  onReset: () => void;
+}
+
+const Dashboard = ({ data, onReset }: DashboardProps) => {
+  const isDark = document.documentElement.classList.contains("dark");
+
+  const toggleTheme = () => {
+    document.documentElement.classList.toggle("dark");
+  };
+
+  const statItems = [
+    { label: "Subdomains", value: data.stats.subdomains, icon: Globe },
+    { label: "Open Ports", value: data.stats.openPorts, icon: Server },
+    { label: "Services", value: data.stats.services, icon: Network },
+    { label: "Endpoints", value: data.stats.endpoints, icon: AlertTriangle },
+  ];
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.5 }}
+      className="min-h-screen grid-brutalist"
+    >
+      {/* Top Bar */}
+      <header className="border-b border-border bg-card/80 backdrop-blur-sm sticky top-0 z-50">
+        <div className="container flex items-center justify-between py-3">
+          <div className="flex items-center gap-3">
+            <Shield className="w-5 h-5 text-primary" strokeWidth={1.5} />
+            <span className="font-mono text-xs tracking-wider-brutal uppercase text-muted-foreground">
+              Aegis Intelligence
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={toggleTheme}
+              className="p-2 border border-border hover:bg-secondary/50 transition-colors"
+              title="Toggle theme"
+            >
+              <Sun className="w-3.5 h-3.5 text-muted-foreground dark:hidden" />
+              <Moon className="w-3.5 h-3.5 text-muted-foreground hidden dark:block" />
+            </button>
+            <button
+              onClick={onReset}
+              className="flex items-center gap-1.5 px-3 py-2 border border-border font-mono text-[10px] tracking-brutal uppercase text-muted-foreground hover:bg-secondary/50 transition-colors"
+            >
+              <RotateCcw className="w-3 h-3" />
+              New Scan
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div className="container py-6 space-y-6">
+        {/* Meta Bar */}
+        <motion.div
+          className="animate-slam-in flex flex-col md:flex-row md:items-center justify-between gap-4 border border-border bg-card p-4"
+        >
+          <div>
+            <p className="font-mono text-[10px] tracking-brutal uppercase text-muted-foreground mb-1">
+              Assessment Report
+            </p>
+            <p className="font-mono text-lg text-foreground font-semibold">{data.target}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-4 font-mono text-xs text-muted-foreground">
+            <span className="flex items-center gap-1.5">
+              <Clock className="w-3 h-3" /> {data.duration}
+            </span>
+            <span>{new Date(data.timestamp).toLocaleString()}</span>
+            <div className="flex items-center gap-1.5">
+              <span className="text-[10px] tracking-brutal uppercase">Risk Score</span>
+              <span className="px-2 py-0.5 bg-destructive/15 text-destructive border border-destructive/30 font-bold text-sm tabular-nums">
+                {data.riskScore}/100
+              </span>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Stats Row */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-border">
+          {statItems.map((stat, i) => (
+            <motion.div
+              key={stat.label}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 + i * 0.05 }}
+              className="bg-card p-4 flex items-center gap-3"
+            >
+              <stat.icon className="w-4 h-4 text-primary" strokeWidth={1.5} />
+              <div>
+                <p className="font-mono text-xl font-bold text-foreground tabular-nums">
+                  {stat.value}
+                </p>
+                <p className="font-mono text-[10px] tracking-brutal uppercase text-muted-foreground">
+                  {stat.label}
+                </p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Bento Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <RiskDistribution data={data.riskDistribution} />
+          <VulnerabilityTable vulnerabilities={data.vulnerabilities} />
+        </div>
+
+        {/* Network Topology */}
+        <NetworkTopology nodes={data.networkNodes} edges={data.networkEdges} />
+
+        {/* Threat Cards */}
+        <div>
+          <h3 className="font-mono text-xs tracking-brutal uppercase text-muted-foreground mb-4">
+            Vulnerability Intelligence
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {data.vulnerabilities.map((v, i) => (
+              <ThreatCard key={v.id} vulnerability={v} index={i} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+};
+
+export default Dashboard;
