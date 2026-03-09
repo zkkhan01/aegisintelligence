@@ -20,7 +20,6 @@ const AssessmentSequence = ({ target, onComplete }: AssessmentSequenceProps) => 
         const currentIndex = i;
         setLines((prev) => [...prev, msg]);
         setProgress(((currentIndex + 1) / terminalMessages.length) * 100);
-        playClick();
         i++;
       } else {
         clearInterval(interval);
