@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Crosshair, Shield } from "lucide-react";
+import { Crosshair } from "lucide-react";
+import aegisLogo from "@/assets/aegis-logo.jpeg";
 
 interface LandingInputProps {
   onSubmit: (target: string) => void;
