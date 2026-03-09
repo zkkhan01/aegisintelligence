@@ -28,12 +28,12 @@ const LandingInput = ({ onSubmit }: LandingInputProps) => {
         initial={{ opacity: 0, scale: 0.7 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.2, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="relative mb-6 overflow-hidden rounded-sm">
+        className="relative mb-8 overflow-hidden rounded-sm">
         
         <img
           src={aegisLogo}
           alt="Aegis Intelligence"
-          className="w-32 h-32 md:w-40 md:h-40 object-contain relative z-10" />
+          className="w-40 h-40 md:w-52 md:h-52 object-contain relative z-10" />
         
         <motion.div
           initial={{ x: "-100%" }}
@@ -51,13 +51,21 @@ const LandingInput = ({ onSubmit }: LandingInputProps) => {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5, duration: 0.5 }}
-        className="font-display text-sm tracking-wider-brutal uppercase mb-16 font-bold md:text-4xl text-secondary-foreground">
+        className="font-display text-2xl tracking-wider-brutal uppercase mb-4 font-bold md:text-5xl text-secondary-foreground">
         
         Aegis Intelligence
       </motion.h1>
 
+      <motion.p
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.7, duration: 0.4 }}
+        className="font-mono text-xs md:text-sm text-muted-foreground mb-16 tracking-wide">
+        Advanced Threat Assessment &amp; Attack Surface Analysis
+      </motion.p>
+
       {/* Input */}
-      <form onSubmit={handleSubmit} className="w-full max-w-xl">
+      <form onSubmit={handleSubmit} className="w-full max-w-2xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
