@@ -65,7 +65,7 @@ const LandingInput = ({ onSubmit }: LandingInputProps) => {
       </motion.p>
 
       {/* Input */}
-      <form onSubmit={handleSubmit} className="w-full max-w-xl">
+      <form onSubmit={handleSubmit} className="w-full max-w-2xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
